@@ -58,11 +58,12 @@ export default function Header() {
         <div
           className="flex items-center gap-3 cursor-pointer"
           onClick={() => router.push("/")}
-        >
+        >  
           {/* CSHR */}
           <img
-            src="/Nav Logo/CSHR - Nav Logo.png"
-            className="h-7 sm:h-9 md:h-10 object-contain"
+            src="/Nav Logo/CSHR - Nav Logo (R).png"
+            alt="CSHR Logo"
+            className="h-9 sm:h-11 md:h-12 -my-1 object-contain"
           />
 
           {/* Divider */}
