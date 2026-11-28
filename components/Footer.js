@@ -377,9 +377,7 @@ export default function Footer() {
               📞 CSHR: 89395 92323 / 99386 36935
             </p>
             <p className="text-gray-800 text-center mb-4 font-medium leading-relaxed text-sm px-2">
-              📍 <span className="font-bold">Address:</span> Careerschool HR
-              Solutions, L2, SIDCO Industrial Estate, Guindy, Chennai, Tamil
-              Nadu 600032
+              📍 <span className="font-bold">Address:</span> Careerschool HR Solutions, Awfis Olympia Crystal, 11-14, Thiru Vi Ka Industrial Estate, Saidapet (Near Guindy), Chennai, Tamil Nadu 600032
             </p>
 
             <div className="flex justify-center gap-4">
