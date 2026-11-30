@@ -522,8 +522,8 @@ export default function NewYearOffer2026() {
       {/* HEADER */}
       <header className="white-header-left">
         <div className="logo-container-left" onClick={handleLogoClick}>
-          <img src="/Nav Logo/CSHR - Nav Logo.png" className="logo-img" />
-          <img src="/Nav Logo/CSIT - Nav Logo.png" className="logo-img" />
+          <img src="/Nav Logo/CSHR - Nav Logo (R).png" className="logo-img" alt="CSHR Logo"/>
+          <img src="/Nav Logo/CSIT - Nav Logo.png" className="logo-img" alt="CSIT Logo" />
         </div>
       </header>
 

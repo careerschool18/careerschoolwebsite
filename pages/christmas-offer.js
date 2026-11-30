@@ -149,10 +149,10 @@ export default function ChristmasOfferLanding() {
                 }
               >
                 <img
-                  src="/Nav Logo/CSHR - Nav Logo.png"
+                  src="/Nav Logo/CSHR - Nav Logo (R).png"
                   alt="CSHR Logo"
                   style={{
-                    height: "42px",
+                    height: "48px",
                     objectFit: "contain",
                   }}
                 />

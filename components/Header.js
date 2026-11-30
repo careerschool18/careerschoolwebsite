@@ -61,14 +61,13 @@ export default function Header() {
         >
           {/* CSHR */}
           <img
-            src="/Nav Logo/CSHR - Nav Logo.png"
-            className="h-7 sm:h-9 md:h-10 object-contain"
+            src="/Nav Logo/CSHR - Nav Logo (R).png"
+            alt="CSHR Logo"
+            className="h-9 sm:h-11 md:h-12 -my-1 object-contain"
           />
 
           {/* Divider */}
           <div className="h-6 w-[1px] bg-gray-300"></div>
-
-          
 
           {/* ZOHO (with label below) */}
           <div className="flex flex-col items-center">
@@ -108,7 +107,7 @@ export default function Header() {
           </a>
         </nav>
 
-      {/*  <a href={LoginLink}>
+        {/*  <a href={LoginLink}>
             <button className="bg-blue-600 text-white px-6 py-2 rounded font-bold">
               Login
             </button>

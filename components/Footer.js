@@ -9,6 +9,83 @@ import {
 } from "react-icons/fa";
 import { X } from "lucide-react";
 
+const SOCIAL_LINKS = {
+  CSHR: {
+    facebook: "https://www.facebook.com/careerschoolhrsolutions.homepage/",
+    instagram: "https://www.instagram.com/careerschoolhrsolutions/?hl=en",
+    linkedin:
+      "https://www.linkedin.com/company/careerschool-hr-solutions/?viewAsMember=true",
+    youtube:
+      "https://youtube.com/@careerschoolhrsolutions?si=B94JdkhKg7byI1ml",
+    whatsapp: "https://whatsapp.com/channel/0029Va4ufgc17Emp80iBn92I",
+  },
+  CSIT: {
+    facebook: "https://www.facebook.com/profile.php?id=61578868656121",
+    instagram: "https://www.instagram.com/careerschoolitsolutions/?hl=en",
+    linkedin: "https://www.linkedin.com/showcase/careerschool-it-solutions/",
+    youtube:
+      "https://youtube.com/@careerschoolitsolutionsnellore?si=iNimoC_zvVUEWXnA",
+    whatsapp: "https://whatsapp.com/channel/0029Va4ufgc17Emp80iBn92I",
+  },
+};
+
+const SOCIAL_PLATFORMS = [
+  {
+    key: "instagram",
+    name: "Instagram",
+    icon: <FaInstagram />,
+    hoverClass: "hover:bg-[#E1306C] hover:border-[#E1306C]",
+  },
+  {
+    key: "facebook",
+    name: "Facebook",
+    icon: <FaFacebookF />,
+    hoverClass: "hover:bg-[#1877F2] hover:border-[#1877F2]",
+  },
+  {
+    key: "linkedin",
+    name: "LinkedIn",
+    icon: <FaLinkedinIn />,
+    hoverClass: "hover:bg-[#0A66C2] hover:border-[#0A66C2]",
+  },
+  {
+    key: "youtube",
+    name: "YouTube",
+    icon: <FaYoutube />,
+    hoverClass: "hover:bg-[#FF0000] hover:border-[#FF0000]",
+  },
+  {
+    key: "whatsapp",
+    name: "WhatsApp",
+    icon: <FaWhatsapp />,
+    hoverClass: "hover:bg-[#25D366] hover:border-[#25D366]",
+  },
+];
+
+const BASE_ICON_CLASS =
+  "w-10 h-10 flex items-center justify-center rounded-full border-2 border-[#004AAD] text-[#004AAD] bg-white transition-colors duration-300 hover:text-white";
+
+function SocialIcons({ links }) {
+  return (
+    <div className="flex justify-center gap-4">
+      {SOCIAL_PLATFORMS.filter(({ key }) => Boolean(links[key])).map(
+        ({ key, name, icon, hoverClass }) => (
+          <a
+            key={name}
+            href={links[key]}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={name}
+            className={`${BASE_ICON_CLASS} ${hoverClass}`}
+          >
+            {icon}
+          </a>
+        ),
+      )}
+    </div>
+  );
+}
+
 export default function Footer() {
   const [showPolicy, setShowPolicy] = useState(false);
   const [activeModal, setActiveModal] = useState(null);
@@ -123,25 +200,6 @@ export default function Footer() {
         </div>
       </div>
     );
-  };
-  const socialLinks = {
-    CSHR: {
-      facebook: "https://www.facebook.com/careerschoolhrsolutions.homepage/",
-      instagram: "https://www.instagram.com/careerschoolhrsolutions/?hl=en",
-      linkedin:
-        "https://www.linkedin.com/company/careerschool-hr-solutions/?viewAsMember=true",
-      youtube:
-        "https://youtube.com/@careerschoolhrsolutions?si=B94JdkhKg7byI1ml",
-      whatsapp: "https://whatsapp.com/channel/0029Va4ufgc17Emp80iBn92I",
-    },
-    CSIT: {
-      facebook: "https://www.facebook.com/profile.php?id=61578868656121",
-      instagram: "https://www.instagram.com/careerschoolitsolutions/?hl=en",
-      linkedin: "https://www.linkedin.com",
-      youtube:
-        "https://youtube.com/@careerschoolitsolutionsnellore?si=iNimoC_zvVUEWXnA",
-      whatsapp: "https://whatsapp.com/channel/0029Va4ufgc17Emp80iBn92I",
-    },
   };
 
   return (
@@ -369,59 +427,20 @@ export default function Footer() {
             </div>
 
             <img
-              src="/Footer Logo/New CSHR Logo (TM).png"
+              src="/Footer Logo/New CSHR Logo (R).png"
               alt="CSHR Logo"
-              className="h-14 w-auto mb-3 object-contain"
+              className="h-[70px] w-auto -mt-2 mb-1 object-contain"
             />
             <p className="text-[#004AAD] font-semibold text-lg mb-2">
               📞 CSHR: 89395 92323 / 99386 36935
             </p>
             <p className="text-gray-800 text-center mb-4 font-medium leading-relaxed text-sm px-2">
-              📍 <span className="font-bold">Address:</span> Careerschool HR Solutions, Awfis Olympia Crystal, 11-14, Thiru Vi Ka Industrial Estate, Saidapet (Near Guindy), Chennai, Tamil Nadu 600032
+              📍 <span className="font-bold">Address:</span> Careerschool HR
+              Solutions, Awfis Olympia Crystal, 11-14, Thiru Vi Ka Industrial
+              Estate, Saidapet (Near Guindy), Chennai, Tamil Nadu 600032
             </p>
 
-            <div className="flex justify-center gap-4">
-              <a
-                href={socialLinks.CSHR.instagram}
-                target="_blank"
-                rel="noreferrer"
-                className="bg-[#004AAD] w-10 h-10 flex items-center justify-center rounded-full text-white hover:opacity-80 transition"
-              >
-                <FaInstagram />
-              </a>
-              <a
-                href={socialLinks.CSHR.facebook}
-                target="_blank"
-                rel="noreferrer"
-                className="bg-[#004AAD] w-10 h-10 flex items-center justify-center rounded-full text-white hover:opacity-80 transition"
-              >
-                <FaFacebookF />
-              </a>
-              <a
-                href={socialLinks.CSHR.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="bg-[#004AAD] w-10 h-10 flex items-center justify-center rounded-full text-white hover:opacity-80 transition"
-              >
-                <FaLinkedinIn />
-              </a>
-              <a
-                href={socialLinks.CSHR.youtube}
-                target="_blank"
-                rel="noreferrer"
-                className="bg-[#004AAD] w-10 h-10 flex items-center justify-center rounded-full text-white hover:opacity-80 transition"
-              >
-                <FaYoutube />
-              </a>
-              <a
-                href={socialLinks.CSHR.whatsapp}
-                target="_blank"
-                rel="noreferrer"
-                className="bg-[#004AAD] w-10 h-10 flex items-center justify-center rounded-full text-white hover:opacity-80 transition"
-              >
-                <FaWhatsapp />
-              </a>
-            </div>
+            <SocialIcons links={SOCIAL_LINKS.CSHR} />
           </div>
 
           {/* CSIT BRANCH */}
@@ -457,48 +476,8 @@ export default function Footer() {
               Solutions, Children's Park Road, Opposite to Aditya Degree
               College, Aditya Nagar, Nellore, Andhra Pradesh 524002
             </p>
-            <div className="flex justify-center gap-4">
-              <a
-                href={socialLinks.CSIT.instagram}
-                target="_blank"
-                rel="noreferrer"
-                className="bg-[#004AAD] w-10 h-10 flex items-center justify-center rounded-full text-white hover:opacity-80 transition"
-              >
-                <FaInstagram />
-              </a>
-              <a
-                href={socialLinks.CSIT.facebook}
-                target="_blank"
-                rel="noreferrer"
-                className="bg-[#004AAD] w-10 h-10 flex items-center justify-center rounded-full text-white hover:opacity-80 transition"
-              >
-                <FaFacebookF />
-              </a>
-              <a
-                href={socialLinks.CSIT.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="bg-[#004AAD] w-10 h-10 flex items-center justify-center rounded-full text-white hover:opacity-80 transition"
-              >
-                <FaLinkedinIn />
-              </a>
-              <a
-                href={socialLinks.CSIT.youtube}
-                target="_blank"
-                rel="noreferrer"
-                className="bg-[#004AAD] w-10 h-10 flex items-center justify-center rounded-full text-white hover:opacity-80 transition"
-              >
-                <FaYoutube />
-              </a>
-              <a
-                href={socialLinks.CSIT.whatsapp}
-                target="_blank"
-                rel="noreferrer"
-                className="bg-[#004AAD] w-10 h-10 flex items-center justify-center rounded-full text-white hover:opacity-80 transition"
-              >
-                <FaWhatsapp />
-              </a>
-            </div>
+
+            <SocialIcons links={SOCIAL_LINKS.CSIT} />
           </div>
         </div>
       </div>
