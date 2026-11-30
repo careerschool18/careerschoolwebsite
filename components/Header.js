@@ -58,7 +58,7 @@ export default function Header() {
         <div
           className="flex items-center gap-3 cursor-pointer"
           onClick={() => router.push("/")}
-        >  
+        >
           {/* CSHR */}
           <img
             src="/Nav Logo/CSHR - Nav Logo (R).png"
@@ -68,8 +68,6 @@ export default function Header() {
 
           {/* Divider */}
           <div className="h-6 w-[1px] bg-gray-300"></div>
-
-          
 
           {/* ZOHO (with label below) */}
           <div className="flex flex-col items-center">
@@ -109,7 +107,7 @@ export default function Header() {
           </a>
         </nav>
 
-      {/*  <a href={LoginLink}>
+        {/*  <a href={LoginLink}>
             <button className="bg-blue-600 text-white px-6 py-2 rounded font-bold">
               Login
             </button>

@@ -9,6 +9,83 @@ import {
 } from "react-icons/fa";
 import { X } from "lucide-react";
 
+const SOCIAL_LINKS = {
+  CSHR: {
+    facebook: "https://www.facebook.com/careerschoolhrsolutions.homepage/",
+    instagram: "https://www.instagram.com/careerschoolhrsolutions/?hl=en",
+    linkedin:
+      "https://www.linkedin.com/company/careerschool-hr-solutions/?viewAsMember=true",
+    youtube:
+      "https://youtube.com/@careerschoolhrsolutions?si=B94JdkhKg7byI1ml",
+    whatsapp: "https://whatsapp.com/channel/0029Va4ufgc17Emp80iBn92I",
+  },
+  CSIT: {
+    facebook: "https://www.facebook.com/profile.php?id=61578868656121",
+    instagram: "https://www.instagram.com/careerschoolitsolutions/?hl=en",
+    linkedin: "https://www.linkedin.com/showcase/careerschool-it-solutions/",
+    youtube:
+      "https://youtube.com/@careerschoolitsolutionsnellore?si=iNimoC_zvVUEWXnA",
+    whatsapp: "https://whatsapp.com/channel/0029Va4ufgc17Emp80iBn92I",
+  },
+};
+
+const SOCIAL_PLATFORMS = [
+  {
+    key: "instagram",
+    name: "Instagram",
+    icon: <FaInstagram />,
+    hoverClass: "hover:bg-[#E1306C] hover:border-[#E1306C]",
+  },
+  {
+    key: "facebook",
+    name: "Facebook",
+    icon: <FaFacebookF />,
+    hoverClass: "hover:bg-[#1877F2] hover:border-[#1877F2]",
+  },
+  {
+    key: "linkedin",
+    name: "LinkedIn",
+    icon: <FaLinkedinIn />,
+    hoverClass: "hover:bg-[#0A66C2] hover:border-[#0A66C2]",
+  },
+  {
+    key: "youtube",
+    name: "YouTube",
+    icon: <FaYoutube />,
+    hoverClass: "hover:bg-[#FF0000] hover:border-[#FF0000]",
+  },
+  {
+    key: "whatsapp",
+    name: "WhatsApp",
+    icon: <FaWhatsapp />,
+    hoverClass: "hover:bg-[#25D366] hover:border-[#25D366]",
+  },
+];
+
+const BASE_ICON_CLASS =
+  "w-10 h-10 flex items-center justify-center rounded-full border-2 border-[#004AAD] text-[#004AAD] bg-white transition-colors duration-300 hover:text-white";
+
+function SocialIcons({ links }) {
+  return (
+    <div className="flex justify-center gap-4">
+      {SOCIAL_PLATFORMS.filter(({ key }) => Boolean(links[key])).map(
+        ({ key, name, icon, hoverClass }) => (
+          <a
+            key={name}
+            href={links[key]}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={name}
+            className={`${BASE_ICON_CLASS} ${hoverClass}`}
+          >
+            {icon}
+          </a>
+        ),
+      )}
+    </div>
+  );
+}
+
 export default function Footer() {
   const [showPolicy, setShowPolicy] = useState(false);
   const [activeModal, setActiveModal] = useState(null);
@@ -121,81 +198,6 @@ export default function Footer() {
             </div>
           </div>
         </div>
-      </div>
-    );
-  };
-
-  const socialLinks = {
-    CSHR: {
-      facebook: "https://www.facebook.com/careerschoolhrsolutions.homepage/",
-      instagram: "https://www.instagram.com/careerschoolhrsolutions/?hl=en",
-      linkedin:
-        "https://www.linkedin.com/company/careerschool-hr-solutions/?viewAsMember=true",
-      youtube:
-        "https://youtube.com/@careerschoolhrsolutions?si=B94JdkhKg7byI1ml",
-      whatsapp: "https://whatsapp.com/channel/0029Va4ufgc17Emp80iBn92I",
-    },
-    CSIT: {
-      facebook: "https://www.facebook.com/profile.php?id=61578868656121",
-      instagram: "https://www.instagram.com/careerschoolitsolutions/?hl=en",
-      linkedin: "https://www.linkedin.com",
-      youtube:
-        "https://youtube.com/@careerschoolitsolutionsnellore?si=iNimoC_zvVUEWXnA",
-      whatsapp: "https://whatsapp.com/channel/0029Va4ufgc17Emp80iBn92I",
-    },
-  };
-
-  const SocialIcons = ({ links }) => {
-    const baseClass =
-      "w-10 h-10 flex items-center justify-center rounded-full border-2 border-[#004AAD] text-[#004AAD] bg-white transition-colors duration-300 hover:text-white";
-
-    const platforms = [
-      {
-        name: "Instagram",
-        url: links.instagram,
-        icon: <FaInstagram />,
-        hoverClass: "hover:bg-[#E1306C] hover:border-[#E1306C]",
-      },
-      {
-        name: "Facebook",
-        url: links.facebook,
-        icon: <FaFacebookF />,
-        hoverClass: "hover:bg-[#1877F2] hover:border-[#1877F2]",
-      },
-      {
-        name: "LinkedIn",
-        url: links.linkedin,
-        icon: <FaLinkedinIn />,
-        hoverClass: "hover:bg-[#0A66C2] hover:border-[#0A66C2]",
-      },
-      {
-        name: "YouTube",
-        url: links.youtube,
-        icon: <FaYoutube />,
-        hoverClass: "hover:bg-[#FF0000] hover:border-[#FF0000]",
-      },
-      {
-        name: "WhatsApp",
-        url: links.whatsapp,
-        icon: <FaWhatsapp />,
-        hoverClass: "hover:bg-[#25D366] hover:border-[#25D366]",
-      },
-    ];
-
-    return (
-      <div className="flex justify-center gap-4">
-        {platforms.map(({ name, url, icon, hoverClass }) => (
-          <a
-            key={name}
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={name}
-            className={`${baseClass} ${hoverClass}`}
-          >
-            {icon}
-          </a>
-        ))}
       </div>
     );
   };
@@ -427,7 +429,7 @@ export default function Footer() {
             <img
               src="/Footer Logo/New CSHR Logo (R).png"
               alt="CSHR Logo"
-              className="h-[70px] w-auto -my-2 mb-1 object-contain"
+              className="h-[70px] w-auto -mt-2 mb-1 object-contain"
             />
             <p className="text-[#004AAD] font-semibold text-lg mb-2">
               📞 CSHR: 89395 92323 / 99386 36935
@@ -438,7 +440,7 @@ export default function Footer() {
               Estate, Saidapet (Near Guindy), Chennai, Tamil Nadu 600032
             </p>
 
-            <SocialIcons links={socialLinks.CSHR} />
+            <SocialIcons links={SOCIAL_LINKS.CSHR} />
           </div>
 
           {/* CSIT BRANCH */}
@@ -475,7 +477,7 @@ export default function Footer() {
               College, Aditya Nagar, Nellore, Andhra Pradesh 524002
             </p>
 
-            <SocialIcons links={socialLinks.CSIT} />
+            <SocialIcons links={SOCIAL_LINKS.CSIT} />
           </div>
         </div>
       </div>

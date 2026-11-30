@@ -555,7 +555,7 @@ export default function DataAnalyst() {
         <nav className="bg-white shadow sticky top-0 z-50">
           <div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-6">
             <div className="flex items-center gap-4 cursor-pointer" onClick={goToHome}>
-              <img src="/Nav Logo/CSHR - Nav Logo.png" className="h-10 md:h-11 object-contain" alt="Careerschool Logo" />
+                <img src="/Nav Logo/CSHR - Nav Logo (R).png" className="h-12 md:h-14 -my-1 object-contain" alt="Careerschool Logo"/>
               <div className="h-7 w-[1px] bg-gray-300"></div>
               <div className="flex flex-col items-center justify-center">
                 <img src="/Zoho Images/ZOHO LOGO - Zoho Card.png" className="h-7 md:h-8 object-contain" alt="Zoho Logo" />

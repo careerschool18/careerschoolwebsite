@@ -292,8 +292,8 @@ const JobPortal = () => {
               onClick={() => (window.location.href = "/")}
             >
               <img
-                src="/Nav Logo/CSHR - Nav Logo.png"
-                className="h-7 sm:h-9 md:h-10 object-contain"
+                src="/Nav Logo/CSHR - Nav Logo (R).png"
+                className="h-9 sm:h-11 md:h-12 -my-1 object-contain"
                 alt="CSHR Logo"
               />
               <div className="h-6 w-[1px] bg-gray-300"></div>
