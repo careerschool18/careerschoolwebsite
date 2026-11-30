@@ -20,6 +20,7 @@ const JobForm = ({
 }) => {
   const [formData, setFormData] = useState({
     jobTitle: "",
+    clientName: "",
     domain: "",
     targetAudience: "",
     qualification: [],
@@ -36,11 +37,13 @@ const JobForm = ({
     if (initialData) {
       setFormData({
         ...initialData,
+        clientName: initialData.clientName || "",
         targetAudience: normalizeTargetAudience(initialData.targetAudience),
       });
     } else {
       setFormData({
         jobTitle: "",
+        clientName: "",
         domain: "",
         targetAudience: "",
         qualification: [],
@@ -137,6 +140,18 @@ const JobForm = ({
             value={formData.jobTitle}
             onChange={handleChange}
             placeholder="Frontend Developer"
+            className="w-full border rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500"
+            required
+          />
+        </div>
+        <div>
+          <label className="block font-semibold mb-2">Company</label>
+          <input
+            type="text"
+            name="clientName"
+            value={formData.clientName}
+            onChange={handleChange}
+            placeholder="e.g. TCS, Infosys"
             className="w-full border rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500"
             required
           />

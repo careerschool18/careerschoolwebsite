@@ -21,6 +21,7 @@ const HR_NAME_OPTIONS = [
 /* Every filterable column of the applications table */
 const emptyFilters = {
   jobTitle: "",
+  clientName: "",
   fullName: "",
   studentId: "",
   phone: "",
@@ -66,6 +67,12 @@ const filterFields = [
     label: "Job Title",
     type: "text",
     placeholder: "e.g. Telecaller",
+  },
+  {
+    key: "clientName",
+    label: "Company",
+    type: "text",
+    placeholder: "e.g. TCS",
   },
   {
     key: "fullName",
@@ -238,11 +245,10 @@ export default function Applications() {
         const response = await fetch(
           "https://career-school.co.in/api/applications",
           {
-            headers: {
-              ...getAuthHeaders(),
-            },
+          headers: {
+            ...getAuthHeaders(),
           },
-        );
+        });
 
         if (response.status === 401) {
           console.warn("Unauthorized: /api/applications returned 401");
@@ -409,50 +415,6 @@ export default function Applications() {
     }
   };
 
-  /* Download course enquiries export */
-  const exportCourseEnquiries = async () => {
-    const isAuth = sessionStorage.getItem("isHRAuthenticated");
-    if (isAuth !== "true") {
-      handleUnauthorized();
-      return;
-    }
-
-    try {
-      const response = await fetch(
-        "https://career-school.co.in/api/v1/course-enquiries",
-        {
-          headers: {
-            ...getAuthHeaders(),
-          },
-        },
-      );
-
-      if (response.status === 401) {
-        handleUnauthorized();
-        return;
-      }
-
-      if (!response.ok) {
-        throw new Error(
-          `Failed to export course enquiries: ${response.status}`,
-        );
-      }
-
-      const blob = await response.blob();
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `course_enquiries_${new Date().toISOString().slice(0, 10)}.csv`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-    } catch (error) {
-      console.error("Error exporting course enquiries:", error);
-      alert("Failed to export course enquiries. Please try again.");
-    }
-  };
-
   /* Inline dropdown cell used by the Status and HR-Name columns */
   const renderTrackingSelect = (app, field, options) => {
     const key = `${app.id}:${field}`;
@@ -501,6 +463,7 @@ export default function Applications() {
     if (term) {
       const haystack = [
         app.jobTitle,
+        app.clientName,
         app.fullName,
         app.studentId,
         app.phone,
@@ -545,6 +508,7 @@ export default function Applications() {
   const exportCsv = () => {
     const headers = [
       "Job Title",
+      "Company",
       "Applied On (Date & Time)",
       "Full Name",
       "Student ID",
@@ -566,6 +530,7 @@ export default function Applications() {
     ];
     const keys = [
       "jobTitle",
+      "clientName",
       "appliedAt",
       "fullName",
       "studentId",
@@ -636,12 +601,6 @@ export default function Applications() {
         </h1>
         <div className="flex items-center gap-3">
           <button
-            onClick={exportCourseEnquiries}
-            className="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 rounded-xl font-semibold shadow-sm transition"
-          >
-            Course Enquiries Report
-          </button>
-          <button
             onClick={() => router.push("/hr-portal")}
             className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-semibold shadow-sm transition"
           >
@@ -691,7 +650,7 @@ export default function Applications() {
               </svg>
               <input
                 type="text"
-                placeholder="Search by job title, phone or location..."
+                placeholder="Search by job title, company, phone or location..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="flex-1 min-w-0 bg-transparent text-gray-700 placeholder-gray-400 outline-none text-sm"
@@ -737,6 +696,7 @@ export default function Applications() {
               <thead className="bg-green-600 text-white">
                 <tr>
                   <th className="px-4 py-4 whitespace-nowrap">Job Title</th>
+                  <th className="px-4 py-4 whitespace-nowrap">Company</th>
                   <th className="px-4 py-4 whitespace-nowrap">
                     Applied On (Date &amp; Time)
                   </th>
@@ -770,6 +730,9 @@ export default function Applications() {
                       title={app.jobTitle}
                     >
                       {app.jobTitle}
+                    </td>
+                    <td className="px-4 py-4 whitespace-nowrap">
+                      {app.clientName || "—"}
                     </td>
                     <td className="px-4 py-4 whitespace-nowrap">
                       {formatAppliedAt(app.appliedAt)}
