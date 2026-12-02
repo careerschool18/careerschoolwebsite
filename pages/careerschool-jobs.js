@@ -853,6 +853,7 @@ const ApplicationForm = ({ jobId, jobTitle, onSuccess }) => {
     e.preventDefault();
     const submissionData = {
       ...formData,
+      jobId,
       phone: `${formData.countryCode}${formData.phone}`,
       alternatePhone: formData.alternatePhone
         ? `${formData.alternateCountryCode}${formData.alternatePhone}`

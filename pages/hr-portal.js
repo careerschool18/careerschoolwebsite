@@ -72,21 +72,32 @@ const PostJobs = () => {
     }
   };
 
-  const handleEdit = (job) => {
-    setEditJobId(job.id);
-    setSelectedJobForEdit({
-      ...job,
-      targetAudience: job.targetAudience || "",
-      experience: job.experience || "",
-      qualification: job.qualification
-        ? job.qualification.split(", ").map((q) => ({ value: q, label: q }))
-        : [],
-      location: job.location
-        ? job.location.split(", ").map((loc) => ({ value: loc, label: loc }))
-        : [],
-    });
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  const handleEdit = async (job) => {
+  let fullJob = job;
+  try {
+    const response = await fetch(`/api/jobs/${job.id}`);
+    if (response.ok) {
+      fullJob = await response.json();
+    }
+  } catch (err) {
+    console.error("Error fetching job details:", err);
+  }
+
+  setEditJobId(fullJob.id);
+  setSelectedJobForEdit({
+    ...fullJob,
+    clientName: fullJob.clientName || "",
+    targetAudience: fullJob.targetAudience || "",
+    experience: fullJob.experience || "",
+    qualification: fullJob.qualification
+      ? fullJob.qualification.split(", ").map((q) => ({ value: q, label: q }))
+      : [],
+    location: fullJob.location
+      ? fullJob.location.split(", ").map((loc) => ({ value: loc, label: loc }))
+      : [],
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
 
   useEffect(() => {
     const authStatus = sessionStorage.getItem("isHRAuthenticated");
