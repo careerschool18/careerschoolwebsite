@@ -26,6 +26,10 @@ export default function CreateUserModal({ open, onClose, onCreated, canCreateAdm
       setError("Username and password are required.");
       return;
     }
+    if (form.password.length < 8) {
+      setError("Password must be at least 8 characters.");
+      return;
+    }
     setBusy(true);
     try {
       await crmApi.createUser({

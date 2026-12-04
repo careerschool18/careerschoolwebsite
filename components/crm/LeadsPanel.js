@@ -13,6 +13,8 @@ import FiltersDrawer from "./FiltersDrawer";
 import AssignLeadModal from "./AssignLeadModal";
 import ConfirmDialog from "./ConfirmDialog";
 
+const PAGE_SIZE = 100;
+
 /**
  * The shared leads table used by all three roles. Role decides what's visible:
  * - Super admin: Assign + per-row Delete.
@@ -70,6 +72,9 @@ export default function LeadsPanel() {
   const [draftFilters, setDraftFilters] = useState(emptyFilters);
   const [activeFilters, setActiveFilters] = useState(emptyFilters);
   const [searchTerm, setSearchTerm] = useState("");
+
+  // Pagination (fixed at 100 rows per page)
+  const [page, setPage] = useState(1);
 
   // Assign + delete targets
   const [assignTarget, setAssignTarget] = useState(null);
@@ -200,7 +205,28 @@ export default function LeadsPanel() {
       }
       return true;
     });
-  }, [leads, activeFilters, searchTerm]);
+  }, [leads, activeFilters, searchTerm, SELECT_KEYS]);
+
+  const totalPages = Math.max(1, Math.ceil(visibleLeads.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+
+  useEffect(() => {
+    setPage(1);
+  }, [searchTerm, activeFilters]);
+
+  useEffect(() => {
+    if (page > totalPages) {
+      setPage(totalPages);
+    }
+  }, [page, totalPages]);
+
+  const paginatedLeads = useMemo(() => {
+    const start = (currentPage - 1) * PAGE_SIZE;
+    return visibleLeads.slice(start, start + PAGE_SIZE);
+  }, [visibleLeads, currentPage]);
+
+  const startIndex = visibleLeads.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1;
+  const endIndex = Math.min(currentPage * PAGE_SIZE, visibleLeads.length);
 
   const applyFilters = () => {
     setActiveFilters({ ...draftFilters });
@@ -382,14 +408,14 @@ export default function LeadsPanel() {
                   Loading leads...
                 </td>
               </tr>
-            ) : visibleLeads.length === 0 ? (
+            ) : paginatedLeads.length === 0 ? (
               <tr>
                 <td colSpan={columns.length + 1} className="px-4 py-10 text-center text-gray-500">
                   {leads.length === 0 ? "No leads yet." : "No leads match your filters."}
                 </td>
               </tr>
             ) : (
-              visibleLeads.map((lead) => (
+              paginatedLeads.map((lead) => (
                 <tr key={`${lead.type}:${lead.id}`} className="border-t hover:bg-blue-50/50 align-top">
                   {columns.map((col) => {
                     if (col.key === "status") {
@@ -449,6 +475,53 @@ export default function LeadsPanel() {
           </tbody>
         </table>
       </div>
+
+      {/* Pagination */}
+      {!loading && visibleLeads.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 mt-4 text-sm text-gray-600">
+          <div className="flex items-center gap-3">
+            <span>
+              Showing <strong className="text-gray-900">{startIndex}</strong>–
+              <strong className="text-gray-900">{endIndex}</strong> of{" "}
+              <strong className="text-gray-900">{visibleLeads.length}</strong>
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              onClick={() => setPage(1)}
+              disabled={currentPage === 1}
+              className="px-2.5 py-1 rounded-lg border border-gray-300 hover:bg-gray-50 disabled:opacity-40"
+            >
+              First
+            </button>
+            <button
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              disabled={currentPage === 1}
+              className="px-2.5 py-1 rounded-lg border border-gray-300 hover:bg-gray-50 disabled:opacity-40"
+            >
+              Prev
+            </button>
+            <span className="px-3 py-1 font-semibold text-gray-800">
+              Page {currentPage} of {totalPages}
+            </span>
+            <button
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              disabled={currentPage === totalPages}
+              className="px-2.5 py-1 rounded-lg border border-gray-300 hover:bg-gray-50 disabled:opacity-40"
+            >
+              Next
+            </button>
+            <button
+              onClick={() => setPage(totalPages)}
+              disabled={currentPage === totalPages}
+              className="px-2.5 py-1 rounded-lg border border-gray-300 hover:bg-gray-50 disabled:opacity-40"
+            >
+              Last
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Modals */}
       <AddLeadModal open={showAdd} onClose={() => setShowAdd(false)} onSaved={() => loadLeads(true)} />

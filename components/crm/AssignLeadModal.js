@@ -17,10 +17,15 @@ export default function AssignLeadModal({ open, lead, onClose, onAssigned }) {
     if (!open) return;
     setError("");
     setLoading(true);
-    setSelected(lead && lead.assignedToId ? String(lead.assignedToId) : "");
+    const currentId = lead && lead.assignedToId ? String(lead.assignedToId) : "";
     crmApi
       .activeEmployees()
-      .then((list) => setEmployees(list || []))
+      .then((list) => {
+        const activeList = Array.isArray(list) ? list : [];
+        setEmployees(activeList);
+        const exists = activeList.some((emp) => String(emp.id) === currentId);
+        setSelected(exists ? currentId : "");
+      })
       .catch((err) => setError(err.message || "Failed to load employees"))
       .finally(() => setLoading(false));
   }, [open, lead]);
